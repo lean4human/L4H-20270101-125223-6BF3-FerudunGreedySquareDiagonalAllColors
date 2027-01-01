@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566",
-      "source": {
-        "revision": "24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
-        "path": "README.md",
-        "sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
-        "authors": [
-          "Alper Ferudun"
-        ],
-        "locator": "OEIS A401737, revision four, lines 5 to 7 and 11 to 18, first conjecture and greedy rule",
-        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter."
-      },
       "reading": {
         "en": {
           "statement": "Does every nonnegative integer occur as a color on the main diagonal of the greedy square coloring?",
@@ -35,7 +23,43 @@
           "title": "Ferudun 贪心配色对角线是否遍历所有颜色",
           "value": "判定贪心方阵的主对角线是否包含每种自然数颜色。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Color zero occurs at index zero. The proposition also includes every positive color beyond the known table.",
+        "correspondence": {
+          "conclusion": "Decides whether every natural color occurs on the main diagonal of the greedy array.",
+          "correspondence": "The Lean indices, inclusive square bounds and least diagonal position match the original entry.",
+          "definitions": "The exclusions test all three predecessor corners of every allowed positive side.",
+          "hypotheses": "At each cell take the least unused color under the greedy rule.",
+          "reviewer": "site-review-cg4l-UOpplqp0oQPMzRZrr3BRGNxmvLW45QXj1n1uq0",
+          "scope": "Every natural color on the entire main diagonal.",
+          "source_statement": "Occurrence of every color on Ferudun’s greedy diagonal"
+        },
+        "dependencies": "The greedy rule and least-index predicate suffice. Neither the companion bound nor corner uniqueness is assumed.",
+        "domains": "Natural coordinates and colors, with the source offset zero.",
+        "evidence": {
+          "audit_sha256": "a6386aa584db45be60d65007f57a7fbd656be8e0d03b3968ac3d1fdb9e97062b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1462063edcdbd5d53af758bac6bc1d5d84430b4bfc86ef33ab8daa5ee159db1d"
+        },
+        "nonvacuity": "A greedy array exists by recursion since all three predecessor corners have smaller coordinate sum.",
+        "preparer": "site-publication-24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+        "reviewer": "site-review-cg4l-UOpplqp0oQPMzRZrr3BRGNxmvLW45QXj1n1uq0",
+        "source_sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
+        "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566"
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "OEIS A401737, revision four, lines 5 to 7 and 11 to 18, first conjecture and greedy rule",
+        "path": "README.md",
+        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter.",
+        "revision": "24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+        "sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568"
+      },
+      "state": "ready",
+      "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566"
     }
   }
 }
