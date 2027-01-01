@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-125223-6BF3-FerudunGreedySquareDiagonalAllColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566",
+      "source": {
+        "revision": "24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+        "path": "README.md",
+        "sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "OEIS A401737, revision four, lines 5 to 7 and 11 to 18, first conjecture and greedy rule",
+        "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every nonnegative integer occur as a color on the main diagonal of the greedy square coloring?",
+          "title": "Occurrence of every color on Ferudun’s greedy diagonal",
+          "value": "Decides whether every natural color occurs on the main diagonal of the greedy array."
+        },
+        "zh": {
+          "statement": "是否每个非负整数都作为一种颜色出现在贪心正方形配色的主对角线上？",
+          "title": "Ferudun 贪心配色对角线是否遍历所有颜色",
+          "value": "判定贪心方阵的主对角线是否包含每种自然数颜色。"
+        }
+      }
+    }
+  }
 }
