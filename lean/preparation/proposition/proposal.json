@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Least k such that A401736(k) = n.",
+      "id": "least-diagonal",
+      "lean_fragment": "array index index = shade ∧ ∀ earlier < index, array earlier earlier ≠ shade",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture: a(n) exists for every n.",
+      "id": "all-colors",
+      "lean_fragment": "∀ shade, ∃ index, firstDiagonalColor array shade index",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+  "reading": {
+    "en": {
+      "contribution": "Decides whether every natural color occurs on the main diagonal of the greedy array.",
+      "credit": "Alper Ferudun states the original claim.",
+      "motivation": "Occurrence of every color on Ferudun’s greedy diagonal",
+      "statement": "Does every nonnegative integer occur as a color on the main diagonal of the greedy square coloring?",
+      "title": "Occurrence of every color on Ferudun’s greedy diagonal"
+    },
+    "zh": {
+      "contribution": "判定贪心方阵的主对角线是否包含每种自然数颜色。",
+      "credit": "原命题由 Alper Ferudun 提出。",
+      "motivation": "Ferudun 贪心配色对角线是否遍历所有颜色",
+      "statement": "是否每个非负整数都作为一种颜色出现在贪心正方形配色的主对角线上？",
+      "title": "Ferudun 贪心配色对角线是否遍历所有颜色"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-125223-6BF3-FerudunGreedySquareDiagonalAllColors",
+  "review_scope": {
+    "boundary_cases": "Color zero occurs at index zero. The proposition also includes every positive color beyond the known table.",
+    "correspondence": {
+      "conclusion": "Decides whether every natural color occurs on the main diagonal of the greedy array.",
+      "correspondence": "The Lean indices, inclusive square bounds and least diagonal position match the original entry.",
+      "definitions": "The exclusions test all three predecessor corners of every allowed positive side.",
+      "hypotheses": "At each cell take the least unused color under the greedy rule.",
+      "reviewer": "site-review-cg4l-UOpplqp0oQPMzRZrr3BRGNxmvLW45QXj1n1uq0",
+      "scope": "Every natural color on the entire main diagonal.",
+      "source_statement": "Occurrence of every color on Ferudun’s greedy diagonal"
+    },
+    "dependencies": "The greedy rule and least-index predicate suffice. Neither the companion bound nor corner uniqueness is assumed.",
+    "domains": "Natural coordinates and colors, with the source offset zero.",
+    "nonvacuity": "A greedy array exists by recursion since all three predecessor corners have smaller coordinate sum.",
+    "preparer": "site-publication-24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+    "reviewer": "site-review-cg4l-UOpplqp0oQPMzRZrr3BRGNxmvLW45QXj1n1uq0",
+    "source_sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
+    "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "OEIS A401737, revision four, lines 5 to 7 and 11 to 18, first conjecture and greedy rule",
+    "path": "README.md",
+    "prior_credit": "Alper Ferudun supplied the original assertions and program. The preceding public edition preserved the two conjectures. The later calculation and its verification scope are credited in the chapter.",
+    "revision": "24eeb33e24f10a3fdaeb816bde5c0c64536fa97c",
+    "sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568"
+  },
+  "source_digest": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
+  "sources": {
+    "README.md": {
+      "sha256": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef isExcludedSquareColor (array : Nat → Nat → Nat) (x y shade : Nat) : Prop :=\n  ∃ side : Nat, 0 < side ∧ side ≤ x ∧ side ≤ y ∧\n    array (x - side) (y - side) = shade ∧\n    array (x - side) y = shade ∧\n    array x (y - side) = shade\n\ndef followsGreedySquareRule (array : Nat → Nat → Nat) : Prop :=\n  ∀ x y, IsLeast {shade : Nat | ¬ isExcludedSquareColor array x y shade} (array x y)\n\ndef firstDiagonalColor (array : Nat → Nat → Nat) (shade index : Nat) : Prop :=\n  array index index = shade ∧ ∀ earlier < index, array earlier earlier ≠ shade\n\ndef wishpool_target_prop : Prop :=\n  ∀ array : Nat → Nat → Nat, followsGreedySquareRule array →\n    ∀ shade, ∃ index, firstDiagonalColor array shade index\n",
+    "state": "preparing",
+    "target_digest": "34b5a50eea5ce42474e73fe28897e0fd7ebf6d6da0d547b82918d10c52035566"
+  },
+  "target_id": "proposition"
+}

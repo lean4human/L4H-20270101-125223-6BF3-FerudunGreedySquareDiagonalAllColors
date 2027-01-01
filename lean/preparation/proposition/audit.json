@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index of shade zero is zero, so its required set of earlier indices is empty.",
+      "clause": "least-diagonal",
+      "conclusion": "The selected index has that shade and every earlier diagonal index has a different shade.",
+      "definitions": "The excluded colors are exactly those shared by the three earlier corners of a positive-side axis-aligned square. Each cell takes the least permitted shade.",
+      "dependencies": "The unboundedness equivalence in the pinned external reduction applies to the uniquely defined greedy coloring even though unconditional occurrence is open.",
+      "hypotheses": "The array is defined on pairs of nonnegative integers and satisfies the least permitted shade condition at all cells.",
+      "nonvacuity": "Whenever a shade occurs on the diagonal, a least index exists by the well-ordering of the nonnegative integers.",
+      "quantifiers": "Every shade and every diagonal index that could lie below its selected first position.",
+      "scope_and_credit": "Alper Ferudun states the original two conjectures and compiled the finite table. The later computations and proved reductions are credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shade three is witnessed by index six. The target has no upper bound on the shade or index.",
+      "clause": "all-colors",
+      "conclusion": "There exists a diagonal index of that shade, with the theorem demanding the least witness.",
+      "definitions": "The excluded colors are exactly those shared by the three earlier corners of a positive-side axis-aligned square. Each cell takes the least permitted shade.",
+      "dependencies": "The original conjecture remains open. The reduction proved in the external file gives equivalence to unboundedness and does not establish the conjecture.",
+      "hypotheses": "The array is defined on pairs of nonnegative integers and satisfies the least permitted shade condition at all cells.",
+      "nonvacuity": "The recursion exists because each cell excludes only a finite set of shades and has dependencies at smaller coordinate sum.",
+      "quantifiers": "Every array obeying the greedy square rule and every nonnegative shade.",
+      "scope_and_credit": "Alper Ferudun states the original two conjectures and compiled the finite table. The later computations and proved reductions are credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1462063edcdbd5d53af758bac6bc1d5d84430b4bfc86ef33ab8daa5ee159db1d",
+  "repository": "lean4human/L4H-20270101-125223-6BF3-FerudunGreedySquareDiagonalAllColors",
+  "reviewer_operation": "site-review-cg4l-UOpplqp0oQPMzRZrr3BRGNxmvLW45QXj1n1uq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target asks for a first diagonal index for every nonnegative shade in every array obeying the same least-color recursion. Choosing a least witness turns occurrence into the stated first occurrence. The source still poses this as a conjecture. The Lean source keeps the nonnegative coordinate domain, the complete greedy rule and the stated extent of the finite evidence or universal claim.",
+  "source_digest": "454838e39c4c03ca1aac43dab619daa6f9ae9975aa20340587047a58f5a1a568",
+  "target_id": "proposition"
+}
